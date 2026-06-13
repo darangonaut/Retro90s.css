@@ -399,3 +399,101 @@ a.retro-link:hover {
 .retro-tab:hover {
     background: #d0d0d0;
 }
+
+/* Keyboard focus for accessible tabs */
+.retro-tab:focus-visible,
+.retro-nav a:focus-visible,
+.retro-button:focus-visible {
+    outline: 2px dotted #000000;
+    outline-offset: 2px;
+}
+
+/* Tab panels (shown/hidden via retro90s.js) */
+.retro-tab-content {
+    padding: 10px 0;
+}
+
+/* === MODAL (Windows 95 dialog) === */
+.retro-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 128, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.retro-modal-overlay[hidden] {
+    display: none;
+}
+
+.retro-modal {
+    background: #c0c0c0;
+    border: 3px outset #ffffff;
+    box-shadow: 4px 4px 0px #000000;
+    width: 90%;
+    max-width: 420px;
+    font-family: Arial, sans-serif;
+}
+
+.retro-modal-titlebar {
+    background: linear-gradient(90deg, #000080, #1084d0);
+    color: #ffffff;
+    font-weight: bold;
+    padding: 4px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.retro-modal-close {
+    background: #c0c0c0;
+    border: 2px outset #ffffff;
+    width: 22px;
+    height: 22px;
+    line-height: 1;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: #000000;
+}
+
+.retro-modal-close:active {
+    border-style: inset;
+}
+
+.retro-modal-body {
+    padding: 15px;
+}
+
+/* === PROGRESS (chunky Win95 bar) === */
+.retro-progress {
+    border: 2px inset #808080;
+    background: #ffffff;
+    height: 24px;
+    padding: 2px;
+    margin: 15px 0;
+}
+
+.retro-progress-bar {
+    height: 100%;
+    width: 50%;
+    background-color: #000080;
+    background-image: repeating-linear-gradient(90deg,
+            #000080 0px,
+            #000080 14px,
+            #ffffff 14px,
+            #ffffff 16px);
+}
+
+/* === REDUCED MOTION === */
+@media (prefers-reduced-motion: reduce) {
+    .retro-blink,
+    .retro-marquee-content,
+    .retro-spin,
+    .retro-bounce,
+    .retro-badge {
+        animation: none !important;
+    }
+}

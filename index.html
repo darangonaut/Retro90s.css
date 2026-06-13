@@ -29,9 +29,9 @@
 
         <!-- TABS -->
         <div class="retro-tabs my-20">
-            <div class="retro-tab active">Overview</div>
-            <div class="retro-tab">Examples</div>
-            <div class="retro-tab">Changelog</div>
+            <div class="retro-tab active" data-tab="tab-overview">Overview</div>
+            <div class="retro-tab" data-tab="tab-examples">Examples</div>
+            <div class="retro-tab" data-tab="tab-changelog">Changelog</div>
         </div>
 
         <!-- TAB CONTENT -->
@@ -43,7 +43,7 @@
             </div>
         </div>
 
-        <div class="retro-tab-content" id="tab-examples" style="display: none;">
+        <div class="retro-tab-content" id="tab-examples">
             <div class="retro-box">
                 <h3 class="retro-heading">Examples</h3>
                 <p class="retro-text">Try combining classes like <code>.retro-button</code>, <code>.retro-box</code>,
@@ -52,13 +52,13 @@
             </div>
         </div>
 
-        <div class="retro-tab-content" id="tab-changelog" style="display: none;">
+        <div class="retro-tab-content" id="tab-changelog">
             <div class="retro-box">
                 <h3 class="retro-heading">Changelog</h3>
                 <ul class="retro-text">
                     <li>v1.0 - Initial release with full 90s power</li>
                     <li>v1.1 - Added retro navigation and tabs</li>
-                    <li>v1.2 - Coming soon: retro modals and progress bars!</li>
+                    <li>v1.2 - Retro modals and progress bars!</li>
                 </ul>
             </div>
         </div>
@@ -147,6 +147,36 @@
             <span><strong>Retro Webring</strong></span>
             <button>▶</button>
             <button>▶▶</button>
+        </div>
+
+        <!-- PROGRESS -->
+        <div class="retro-box">
+            <h3 class="retro-heading">Downloading…</h3>
+            <p class="retro-text">Now playing: dial-up handshake 📞</p>
+            <div class="retro-progress">
+                <div class="retro-progress-bar" style="width: 65%;"></div>
+            </div>
+        </div>
+
+        <!-- MODAL -->
+        <div class="text-center my-20">
+            <button class="retro-button" data-modal-open="demo-modal">Open Dialog Box</button>
+        </div>
+
+        <div class="retro-modal-overlay" id="demo-modal" hidden>
+            <div class="retro-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+                <div class="retro-modal-titlebar">
+                    <span id="demo-modal-title">System Message</span>
+                    <button class="retro-modal-close" aria-label="Close">×</button>
+                </div>
+                <div class="retro-modal-body">
+                    <p class="retro-text">⚠️ This program has performed an illegal operation and will be shut
+                        down.</p>
+                    <div class="text-center" style="margin-top: 15px;">
+                        <button class="retro-button" data-modal-close>OK</button>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- GUESTBOOK FORM -->

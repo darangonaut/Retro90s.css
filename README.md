@@ -27,6 +27,8 @@ A nostalgic CSS framework that brings back the glory days of 1990s web design. P
   - Ridge/groove/inset borders
   - Navigation bar with retro buttons
   - Tabs with switchable content (requires retro90s.js)
+  - Windows 95-style modal dialogs (requires retro90s.js)
+  - Chunky segmented progress bars
 
 - **Ready-to-Use Classes**
   - Layout utilities (text alignment, margins)
@@ -36,7 +38,20 @@ A nostalgic CSS framework that brings back the glory days of 1990s web design. P
 
 ## 🚀 Quick Start
 
-Simply include the CSS in your HTML file. The framework is self-contained with no dependencies.
+### Using a CDN (easiest)
+
+Drop these into your page — no build step, no dependencies. `retro90s.js` is **optional** and only needed for tabs and modals.
+
+```html
+<!-- Latest (handy for prototyping) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/darangonaut/Retro90s.css/retro90s.css">
+<script src="https://cdn.jsdelivr.net/gh/darangonaut/Retro90s.css/retro90s.js" defer></script>
+
+<!-- Or pin a version (recommended) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/darangonaut/Retro90s.css@v1.2.0/retro90s.css">
+```
+
+### Manual
 
 ```html
 <!DOCTYPE html>
@@ -69,6 +84,8 @@ Simply include the CSS in your HTML file. The framework is self-contained with n
 - `.retro-counter` - Visitor counter display
 - `.retro-badge` - Animated badge (NEW!, HOT!, COOL!)
 - `.retro-construction` - Under construction banner
+- `.retro-progress` / `.retro-progress-bar` - Chunky Windows 95 progress bar
+- `.retro-modal-overlay` / `.retro-modal` - Windows 95-style dialog box (requires retro90s.js)
 
 ### Containers
 - `.retro-container` - Main content wrapper with ridge border
@@ -89,8 +106,10 @@ Simply include the CSS in your HTML file. The framework is self-contained with n
 
 ### Tabs
 - `.retro-tabs` - Tab bar with selectable tabs
-- `.retro-tab` - Individual tab element
-- `.retro-tab-content` - Associated tab content area (hidden/shown via JS)
+- `.retro-tab` - Individual tab element (link it to a panel with `data-tab="panel-id"`)
+- `.retro-tab-content` - Associated tab content panel (shown/hidden via retro90s.js)
+
+Tabs are keyboard-accessible out of the box (Arrow keys, Home/End, Enter/Space) and `retro90s.js` wires up every `.retro-tabs` group on the page automatically — no per-page setup.
 
 ## 🎯 Usage Examples
 
@@ -147,16 +166,47 @@ Simply include the CSS in your HTML file. The framework is self-contained with n
 ```
 
 ### Tabs with JavaScript
+Point each tab at its panel with `data-tab`. The script hides inactive panels for you — no inline `display` styles needed.
+
 ```html
 <div class="retro-tabs">
-    <div class="retro-tab active">Overview</div>
-    <div class="retro-tab">Examples</div>
-    <div class="retro-tab">Changelog</div>
+    <div class="retro-tab active" data-tab="tab-overview">Overview</div>
+    <div class="retro-tab" data-tab="tab-examples">Examples</div>
+    <div class="retro-tab" data-tab="tab-changelog">Changelog</div>
 </div>
 
 <div id="tab-overview" class="retro-tab-content">Overview content...</div>
-<div id="tab-examples" class="retro-tab-content" style="display:none;">Examples content...</div>
-<div id="tab-changelog" class="retro-tab-content" style="display:none;">Changelog content...</div>
+<div id="tab-examples" class="retro-tab-content">Examples content...</div>
+<div id="tab-changelog" class="retro-tab-content">Changelog content...</div>
+
+<script src="retro90s.js"></script>
+```
+
+### Progress Bar
+```html
+<div class="retro-progress">
+    <div class="retro-progress-bar" style="width: 65%;"></div>
+</div>
+```
+
+### Modal Dialog (Windows 95 style)
+A button with `data-modal-open` opens it; the title-bar `×`, any `data-modal-close`, `Esc`, or an overlay click closes it.
+
+```html
+<button class="retro-button" data-modal-open="my-modal">Open Dialog</button>
+
+<div class="retro-modal-overlay" id="my-modal" hidden>
+    <div class="retro-modal" role="dialog" aria-modal="true">
+        <div class="retro-modal-titlebar">
+            <span>System Message</span>
+            <button class="retro-modal-close" aria-label="Close">×</button>
+        </div>
+        <div class="retro-modal-body">
+            <p>This program has performed an illegal operation.</p>
+            <button class="retro-button" data-modal-close>OK</button>
+        </div>
+    </div>
+</div>
 
 <script src="retro90s.js"></script>
 ```
@@ -189,6 +239,8 @@ Works best in modern browsers that support CSS animations and flexbox. Ironicall
 - Firefox ✓
 - Safari ✓
 - Opera ✓
+
+**Accessibility:** all the looping effects (blink, marquee, spin, bounce, pulse) are switched off automatically for visitors who set `prefers-reduced-motion`, and tabs/modals are fully keyboard-operable. The nostalgia is opt-out.
 
 ## 🤝 Contributing
 

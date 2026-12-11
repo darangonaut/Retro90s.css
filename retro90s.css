@@ -229,8 +229,9 @@ a.retro-link:hover {
     background: linear-gradient(135deg, #ff0000, #ffff00);
     border: 2px solid #000000;
     font-weight: bold;
-    text-shadow: 1px 1px 0px #000000;
-    color: #ffffff;
+    /* black on red/yellow passes WCAG AA (white on yellow was 1.6:1) */
+    text-shadow: 1px 1px 0px #ffffff;
+    color: #000000;
     animation: pulse 1.5s infinite;
 }
 

@@ -13,13 +13,32 @@ function initRetro90s() {
          <div class="retro-tab-content" id="panel-2">...</div>
 
        If no data-tab attributes are present, panels are matched by index
-       against the .retro-tab-content elements in document order. */
+       against the .retro-tab-content elements that follow this tab bar inside
+       the same parent (up to the next .retro-tabs), so several tab groups on
+       one page don't mix their panels. */
+    // Panels belonging to a tab bar without data-tab: the top-level .retro-tab-content
+    // elements in its parent between this bar and the next .retro-tabs bar.
+    function ownPanels(tabBar) {
+        const scope = tabBar.parentElement || document;
+        const panels = [];
+        let current = null;
+        scope.querySelectorAll('.retro-tabs, .retro-tab-content').forEach(function (el) {
+            // Skip anything nested inside a panel (e.g. a tab group within a tab) —
+            // those belong to their own, inner group.
+            const outer = el.parentElement && el.parentElement.closest('.retro-tab-content');
+            if (outer && outer !== scope && scope.contains(outer)) return;
+            if (el.classList.contains('retro-tabs')) current = el;
+            else if (current === tabBar) panels.push(el);
+        });
+        return panels;
+    }
+
     document.querySelectorAll('.retro-tabs').forEach(function (tabBar) {
         const tabs = Array.from(tabBar.querySelectorAll('.retro-tab'));
         if (!tabs.length) return;
 
         const hasData = tabs.some(t => t.hasAttribute('data-tab'));
-        const fallbackPanels = hasData ? [] : Array.from(document.querySelectorAll('.retro-tab-content'));
+        const fallbackPanels = hasData ? [] : ownPanels(tabBar);
 
         function panelFor(tab) {
             const target = tab.getAttribute('data-tab');
@@ -84,16 +103,37 @@ function initRetro90s() {
        Close:    the title-bar [×], any [data-modal-close], Esc, or overlay click. */
     const FOCUSABLE = 'button, [href], input, textarea, select, [tabindex]:not([tabindex="-1"])';
     let lastTrigger = null;
+    let inerted = [];
+
+    // Make everything outside the dialog inert (unclickable, unfocusable, hidden
+    // from assistive tech) while it is open: siblings of the overlay and of each
+    // of its ancestors up to <body>. Elements that were already inert are left alone.
+    function setBackgroundInert(overlay) {
+        for (let node = overlay; node && node !== document.body && node.parentElement; node = node.parentElement) {
+            Array.from(node.parentElement.children).forEach(function (sib) {
+                if (sib === node || sib.inert || sib.tagName === 'SCRIPT') return;
+                sib.inert = true;
+                inerted.push(sib);
+            });
+        }
+    }
+    function clearBackgroundInert() {
+        inerted.forEach(function (el) { el.inert = false; });
+        inerted = [];
+    }
 
     function openModal(overlay) {
+        if (!overlay.hidden) return;
         lastTrigger = document.activeElement;
         overlay.hidden = false;
+        setBackgroundInert(overlay);
         const focusable = overlay.querySelector(FOCUSABLE);
         if (focusable) focusable.focus();
     }
     function closeModal(overlay) {
         if (overlay.hidden) return;
         overlay.hidden = true;
+        clearBackgroundInert();
         // Return focus to whatever opened the dialog
         if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
         lastTrigger = null;

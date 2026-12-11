@@ -193,6 +193,8 @@ Point each tab at its panel with `data-tab`. The script hides inactive panels fo
 <script src="retro90s.js"></script>
 ```
 
+Without `data-tab`, tabs are matched by order to the `.retro-tab-content` panels that follow the tab bar in the same parent element (up to the next `.retro-tabs`), so several tab groups on one page stay independent.
+
 ### Progress Bar
 ```html
 <div class="retro-progress">
@@ -201,7 +203,7 @@ Point each tab at its panel with `data-tab`. The script hides inactive panels fo
 ```
 
 ### Modal Dialog (Windows 95 style)
-A button with `data-modal-open` opens it; the title-bar `×`, any `data-modal-close`, `Esc`, or an overlay click closes it.
+A button with `data-modal-open` opens it; the title-bar `×`, any `data-modal-close`, `Esc`, or an overlay click closes it. While it is open, keyboard focus stays inside the dialog and the rest of the page is made `inert`.
 
 ```html
 <button class="retro-button" data-modal-open="my-modal">Open Dialog</button>

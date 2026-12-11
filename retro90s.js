@@ -1,7 +1,7 @@
 /* Retro90s.css — optional JS for tabs & modals.
    Works for any number of tab groups / modals on the page; no per-page wiring. */
 
-document.addEventListener('DOMContentLoaded', function () {
+function initRetro90s() {
 
     /* === TABS ===
        Markup:
@@ -37,6 +37,8 @@ document.addEventListener('DOMContentLoaded', function () {
             if (panel) {
                 panel.setAttribute('role', 'tabpanel');
                 panel.hidden = !active;
+                if (panel.id) tab.setAttribute('aria-controls', panel.id);
+                if (tab.id) panel.setAttribute('aria-labelledby', tab.id);
             }
         });
 
@@ -80,13 +82,21 @@ document.addEventListener('DOMContentLoaded', function () {
        Trigger:  <button data-modal-open="my-modal">Open</button>
        Markup:   <div class="retro-modal-overlay" id="my-modal" hidden> ... </div>
        Close:    the title-bar [×], any [data-modal-close], Esc, or overlay click. */
+    const FOCUSABLE = 'button, [href], input, textarea, select, [tabindex]:not([tabindex="-1"])';
+    let lastTrigger = null;
+
     function openModal(overlay) {
+        lastTrigger = document.activeElement;
         overlay.hidden = false;
-        const focusable = overlay.querySelector('button, [href], input, textarea, select');
+        const focusable = overlay.querySelector(FOCUSABLE);
         if (focusable) focusable.focus();
     }
     function closeModal(overlay) {
+        if (overlay.hidden) return;
         overlay.hidden = true;
+        // Return focus to whatever opened the dialog
+        if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+        lastTrigger = null;
     }
 
     document.querySelectorAll('[data-modal-open]').forEach(function (trigger) {
@@ -105,8 +115,28 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     document.addEventListener('keydown', function (e) {
+        const open = document.querySelector('.retro-modal-overlay:not([hidden])');
+        if (!open) return;
         if (e.key === 'Escape') {
             document.querySelectorAll('.retro-modal-overlay:not([hidden])').forEach(closeModal);
+        } else if (e.key === 'Tab') {
+            // Keep keyboard focus inside the open dialog (aria-modal)
+            const items = Array.from(open.querySelectorAll(FOCUSABLE)).filter(el => !el.disabled);
+            if (!items.length) return;
+            const first = items[0], last = items[items.length - 1];
+            if (e.shiftKey && (document.activeElement === first || !open.contains(document.activeElement))) {
+                e.preventDefault(); last.focus();
+            } else if (!e.shiftKey && (document.activeElement === last || !open.contains(document.activeElement))) {
+                e.preventDefault(); first.focus();
+            }
         }
     });
-});
+}
+
+// Run now if the DOM is already parsed (script loaded with async/defer or
+// injected late), otherwise wait for it.
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initRetro90s);
+} else {
+    initRetro90s();
+}

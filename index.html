@@ -142,11 +142,11 @@
 
         <!-- WEBRING -->
         <div class="retro-webring">
-            <button>◀◀</button>
-            <button>◀</button>
+            <button aria-label="First site">◀◀</button>
+            <button aria-label="Previous site">◀</button>
             <span><strong>Retro Webring</strong></span>
-            <button>▶</button>
-            <button>▶▶</button>
+            <button aria-label="Next site">▶</button>
+            <button aria-label="Last site">▶▶</button>
         </div>
 
         <!-- PROGRESS -->
@@ -183,12 +183,12 @@
         <div class="retro-box retro-bg-gradient" style="padding: 20px;">
             <h3 class="retro-heading" style="color: #ffffff;">📝 Guestbook:</h3>
             <form style="margin-top: 15px;">
-                <p style="color: #ffffff;"><strong>Name:</strong></p>
-                <input type="text" class="retro-input" style="width: 100%; margin-bottom: 10px;"
+                <p style="color: #ffffff;"><label for="guest-name"><strong>Name:</strong></label></p>
+                <input type="text" id="guest-name" name="name" class="retro-input" style="width: 100%; margin-bottom: 10px;"
                     placeholder="Your name">
 
-                <p style="color: #ffffff;"><strong>Message:</strong></p>
-                <textarea class="retro-textarea" rows="4" style="width: 100%; margin-bottom: 10px;"
+                <p style="color: #ffffff;"><label for="guest-message"><strong>Message:</strong></label></p>
+                <textarea id="guest-message" name="message" class="retro-textarea" rows="4" style="width: 100%; margin-bottom: 10px;"
                     placeholder="Write something nice..."></textarea>
 
                 <button type="submit" class="retro-button">Submit!</button>

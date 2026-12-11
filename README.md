@@ -15,12 +15,12 @@ A nostalgic CSS framework that brings back the glory days of 1990s web design. P
 - **Classic Typography**
   - Comic Sans MS titles with colorful text shadows
   - Times New Roman body text
-  - Blue underlined hyperlinks (purple when visited)
-  - Courier New for form inputs
+  - Blue underlined hyperlinks (purple when visited) via `.retro-link`
+  - Courier New for form inputs (`.retro-input`, `.retro-textarea`)
 
 - **Retro Components**
   - Table layouts with alternating row colors
-  - Guestbook forms with gradient backgrounds
+  - Guestbook-style forms (combine `.retro-input` / `.retro-textarea` with `.retro-bg-gradient`)
   - Webring navigation buttons
   - Badge animations (spinning, bouncing, pulsing)
   - Starry night backgrounds
@@ -76,6 +76,8 @@ Drop these into your page — no build step, no dependencies. `retro90s.js` is *
 - `.retro-heading` - Blue underlined heading
 - `.retro-text` - Standard body text
 - `.retro-blink` - Blinking animation (like good old `<blink>` tag)
+- `.retro-comic` - Comic Sans MS font override
+- `a.retro-link` - Blue underlined link (purple when visited, red on hover)
 
 ### Components
 - `.retro-button` - 3D beveled button
@@ -83,6 +85,7 @@ Drop these into your page — no build step, no dependencies. `retro90s.js` is *
 - `.retro-marquee` - Scrolling text banner
 - `.retro-counter` - Visitor counter display
 - `.retro-badge` - Animated badge (NEW!, HOT!, COOL!)
+- `.retro-hr` - Rainbow horizontal rule
 - `.retro-construction` - Under construction banner
 - `.retro-progress` / `.retro-progress-bar` - Chunky Windows 95 progress bar
 - `.retro-modal-overlay` / `.retro-modal` - Windows 95-style dialog box (requires retro90s.js)
@@ -91,6 +94,14 @@ Drop these into your page — no build step, no dependencies. `retro90s.js` is *
 - `.retro-container` - Main content wrapper with ridge border
 - `.retro-box` - Content box with groove border
 - `.retro-frame` - Inset frame container
+
+### Animations
+- `.retro-spin` - Endless rotation
+- `.retro-bounce` - Bouncing up and down
+
+### Utilities
+- `.text-left`, `.text-center`, `.text-right` - Text alignment
+- `.mt-20`, `.mb-20`, `.my-20` - 20px top / bottom / vertical margin
 
 ### Backgrounds
 - `.retro-bg-stars` - Starry night background

@@ -105,6 +105,14 @@ function initRetro90s() {
     let lastTrigger = null;
     let inerted = [];
 
+    // Hidden or disabled fields match FOCUSABLE but can't take focus; trapping on
+    // one of them lets Tab escape the dialog or leaves it stuck on the same field.
+    function focusableIn(overlay) {
+        return Array.from(overlay.querySelectorAll(FOCUSABLE)).filter(function (el) {
+            return !el.matches(':disabled') && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+        });
+    }
+
     // Make everything outside the dialog inert (unclickable, unfocusable, hidden
     // from assistive tech) while it is open: siblings of the overlay and of each
     // of its ancestors up to <body>. Elements that were already inert are left alone.
@@ -127,7 +135,7 @@ function initRetro90s() {
         lastTrigger = document.activeElement;
         overlay.hidden = false;
         setBackgroundInert(overlay);
-        const focusable = overlay.querySelector(FOCUSABLE);
+        const focusable = focusableIn(overlay)[0];
         if (focusable) focusable.focus();
     }
     function closeModal(overlay) {
@@ -161,7 +169,7 @@ function initRetro90s() {
             document.querySelectorAll('.retro-modal-overlay:not([hidden])').forEach(closeModal);
         } else if (e.key === 'Tab') {
             // Keep keyboard focus inside the open dialog (aria-modal)
-            const items = Array.from(open.querySelectorAll(FOCUSABLE)).filter(el => !el.disabled);
+            const items = focusableIn(open);
             if (!items.length) return;
             const first = items[0], last = items[items.length - 1];
             if (e.shiftKey && (document.activeElement === first || !open.contains(document.activeElement))) {
